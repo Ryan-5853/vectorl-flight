@@ -1,0 +1,41 @@
+# Python environments and caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local tooling and OS metadata
+.DS_Store
+.idea/
+.vscode/
+
+# Experiment outputs
+runs/
+logs/
+checkpoints/
+datasets/
+videos/
+figures/
+timelapse_webui_assets/
+
+# Model and generated data artifacts
+*.zip
+*.pt
+*.pth
+*.pkl
+*.npz
+*.npy
+*.onnx
+*.webm
+*.mp4
+*.gif
+
+# Reports generated from source notes
+report/*.pdf

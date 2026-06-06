@@ -1,0 +1,22 @@
+experiment_name: ppo_baseline_3d
+seed: 42
+env:
+  config: configs/env_hover_3d.yaml
+  n_envs: 16
+  vector_env: dummy
+  normalize_observation: true
+  normalize_action: true
+algorithm:
+  name: PPO
+  learning_rate: 3.0e-4
+  n_steps: 2048
+  batch_size: 256
+  n_epochs: 10
+train:
+  total_timesteps: 500000
+  eval_freq: 10000
+  save_freq: 50000
+  eval_episodes: 5
+  timelapse_seeds: [0, 1, 2]
+  device: cpu
+  progress_bar: false

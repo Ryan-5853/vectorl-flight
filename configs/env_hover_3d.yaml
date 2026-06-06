@@ -1,0 +1,50 @@
+env:
+  name: vector_hover_3d
+  task: spatial_hover
+  dt: 0.02
+  max_steps: 800
+
+vehicle:
+  mass: 1.5
+  gravity: 9.81
+  inertia: [0.05, 0.05, 0.08]
+  thrust_arm: [0.0, 0.0, -0.25]
+
+actuation:
+  thrust_min: 0.0
+  thrust_max: 30.0
+  control_limit: 0.35
+
+reset:
+  position_limit: 0.4
+  velocity_limit: 0.0
+  attitude_limit: 0.2
+
+termination:
+  position_limit: 10.0
+  velocity_limit: 10.0
+  attitude_limit: 2.0
+  angular_rate_limit: 10.0
+
+target:
+  position: [0.0, 0.0, 0.0]
+  velocity: [0.0, 0.0, 0.0]
+  attitude: [1.0, 0.0, 0.0, 0.0]
+  angular_velocity: [0.0, 0.0, 0.0]
+
+success:
+  position_tolerance: 0.05
+  velocity_tolerance: 0.10
+  attitude_tolerance: 0.05
+  angular_rate_tolerance: 0.15
+
+reward:
+  alive: 1.0
+  success_bonus: 5.0
+  failure_penalty: -5.0
+  position_weight: 2.0
+  velocity_weight: 0.5
+  attitude_weight: 1.0
+  angular_rate_weight: 0.1
+  control_weight: 0.01
+  action_smoothness_weight: 0.02

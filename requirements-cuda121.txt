@@ -1,0 +1,22 @@
+# Optional GPU environment for NVIDIA drivers that support CUDA 12.1.
+#
+# Driver note:
+# - The current machine reports NVIDIA CUDA driver 12.2, so CUDA 13.0 wheels
+#   such as torch 2.12.0+cu130 are not compatible.
+# - Use this file only with a Python version supported by the selected PyTorch
+#   CUDA 12.1 wheel. If pip cannot find a matching wheel on Python 3.13,
+#   recreate the virtual environment with Python 3.12.
+
+gymnasium>=0.29,<1.1
+stable-baselines3>=2.3,<3.0
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121
+numpy>=1.26,<3.0
+scipy>=1.11,<2.0
+matplotlib>=3.8,<4.0
+pillow>=10.0,<13.0
+tensorboard>=2.16,<3.0
+PyYAML>=6.0,<7.0
+tqdm>=4.66,<5.0
+imageio>=2.34,<3.0
+opencv-python>=4.9,<5.0

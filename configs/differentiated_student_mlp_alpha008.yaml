@@ -1,0 +1,26 @@
+experiment_name: differentiated_student_mlp_alpha008
+seed: 42
+
+dataset:
+  path: datasets/target_recovery_teacher_ppo.npz
+
+observer:
+  dt: 0.02
+  filter_alpha: 0.08
+  reset_to_truth: false
+
+model:
+  architecture: mlp
+  hidden_sizes: [256, 256, 128]
+  activation: relu
+
+train:
+  output_dir: runs/differentiated_student_mlp_alpha008
+  epochs: 80
+  batch_size: 2048
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-5
+  validation_fraction: 0.1
+  action_loss_weight: 1.0
+  observation_loss_weight: 1.0
+  device: cpu

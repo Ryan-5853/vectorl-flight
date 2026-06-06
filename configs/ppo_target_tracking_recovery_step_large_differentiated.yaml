@@ -1,0 +1,40 @@
+experiment_name: ppo_target_tracking_recovery_step_large_differentiated
+seed: 42
+env:
+  config: configs/env_hover_3d_target_recovery_step_large_differentiated.yaml
+  n_envs: 128
+  vector_env: dummy
+  use_gpu_vecenv: true
+  normalize_observation: true
+  normalize_action: true
+  clip_observation: 10.0
+algorithm:
+  name: PPO
+  policy: MlpPolicy
+  learning_rate: 1.0e-5
+  n_steps: 1024
+  batch_size: 8192
+  n_epochs: 2
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.05
+  ent_coef: 0.00005
+  vf_coef: 0.5
+  max_grad_norm: 0.20
+  policy_kwargs:
+    log_std_init: -2.5
+    net_arch:
+      pi: [128, 128]
+      vf: [128, 128]
+resume:
+  checkpoint: runs/20260602-042830_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip
+  vecnormalize: runs/20260602-042830_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl
+train:
+  total_timesteps: 6000000
+  eval_freq: 200000
+  save_freq: 400000
+  eval_episodes: 2
+  timelapse_seeds: [0]
+  device: cpu
+  progress_bar: false
+  reset_num_timesteps: true

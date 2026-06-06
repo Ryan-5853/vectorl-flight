@@ -1,0 +1,18 @@
+experiment_name: imitation_dataset_target_recovery_differentiated
+seed: 42
+
+env:
+  config: configs/env_hover_3d_target_recovery_step_large_differentiated.yaml
+
+teacher:
+  type: sb3_checkpoint
+  algorithm: PPO
+  checkpoint: runs/20260602-160214_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip
+  vecnormalize: runs/20260602-160214_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl
+  normalize_action: true
+  device: cpu
+
+dataset:
+  output: datasets/target_recovery_differentiated_teacher_ppo.npz
+  episodes: 512
+  max_steps: 800

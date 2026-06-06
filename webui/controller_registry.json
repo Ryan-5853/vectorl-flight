@@ -1,0 +1,611 @@
+{
+  "controllers": [
+    {
+      "id": "sb3_20260601_164149_ppo_hover_disturbed_final_model",
+      "label": "PPO Disturbed Final",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-164149_ppo_hover_disturbed/models/final_model.zip",
+      "vecnormalize_path": "runs/20260601-164149_ppo_hover_disturbed/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-164149_ppo_hover_disturbed",
+      "train_config_path": "runs/20260601-164149_ppo_hover_disturbed/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_164149_ppo_hover_disturbed_step_1000000",
+      "label": "PPO Disturbed 1M",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-164149_ppo_hover_disturbed/checkpoints/step_1000000.zip",
+      "vecnormalize_path": "runs/20260601-164149_ppo_hover_disturbed/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-164149_ppo_hover_disturbed",
+      "train_config_path": "runs/20260601-164149_ppo_hover_disturbed/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_175700_ppo_hover_disturbed_final",
+      "label": "PPO Disturbed Final",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-175700_ppo_hover_disturbed/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260601-175700_ppo_hover_disturbed/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-175700_ppo_hover_disturbed",
+      "train_config_path": "runs/20260601-175700_ppo_hover_disturbed/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_181944_ppo_hover_disturbed_step_4900000",
+      "label": "PPO Hover-4900000",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-181944_ppo_hover_disturbed/checkpoints/step_4900000.zip",
+      "vecnormalize_path": null,
+      "normalize_action": true,
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-181944_ppo_hover_disturbed",
+      "train_config_path": "runs/20260601-181944_ppo_hover_disturbed/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_191701_ppo_hover_disturbed_step_6100000",
+      "label": "PPO Hover-1",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-191701_ppo_hover_disturbed/checkpoints/step_6100000.zip",
+      "vecnormalize_path": null,
+      "normalize_action": true,
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-191701_ppo_hover_disturbed",
+      "train_config_path": "runs/20260601-191701_ppo_hover_disturbed/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_202956_ppo_hover_disturbed_step_3500000",
+      "label": "PPO Hover-2",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-202956_ppo_hover_disturbed/checkpoints/step_3500000.zip",
+      "vecnormalize_path": null,
+      "normalize_action": true,
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-202956_ppo_hover_disturbed",
+      "train_config_path": "runs/20260601-202956_ppo_hover_disturbed/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_211034_ppo_hover_curriculum_stage1_step_800000",
+      "label": "PPO Hover-3",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-211034_ppo_hover_curriculum_stage1/checkpoints/step_800000.zip",
+      "vecnormalize_path": null,
+      "normalize_action": true,
+      "action_low": [
+        10.0,
+        -0.15,
+        -0.15
+      ],
+      "action_high": [
+        20.0,
+        0.15,
+        0.15
+      ],
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-211034_ppo_hover_curriculum_stage1",
+      "train_config_path": "runs/20260601-211034_ppo_hover_curriculum_stage1/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_213649_ppo_hover_curriculum_stage2_final",
+      "label": "PPO Hover-4",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-213649_ppo_hover_curriculum_stage2/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260601-213649_ppo_hover_curriculum_stage2/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        11.0,
+        -0.08,
+        -0.08
+      ],
+      "action_high": [
+        19.0,
+        0.08,
+        0.08
+      ],
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-213649_ppo_hover_curriculum_stage2",
+      "train_config_path": "runs/20260601-213649_ppo_hover_curriculum_stage2/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_215757_ppo_target_tracking_from_hover_final",
+      "label": "PPO Hover-5",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-215757_ppo_target_tracking_from_hover/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260601-215757_ppo_target_tracking_from_hover/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        11.0,
+        -0.08,
+        -0.08
+      ],
+      "action_high": [
+        19.0,
+        0.08,
+        0.08
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-215757_ppo_target_tracking_from_hover",
+      "train_config_path": "runs/20260601-215757_ppo_target_tracking_from_hover/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_221754_ppo_target_tracking_stage2_large_final",
+      "label": "PPO Hover-6",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-221754_ppo_target_tracking_stage2_large/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260601-221754_ppo_target_tracking_stage2_large/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-221754_ppo_target_tracking_stage2_large",
+      "train_config_path": "runs/20260601-221754_ppo_target_tracking_stage2_large/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_225432_ppo_target_tracking_recovery_final",
+      "label": "PPO Hover-7",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-225432_ppo_target_tracking_recovery/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260601-225432_ppo_target_tracking_recovery/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-225432_ppo_target_tracking_recovery",
+      "train_config_path": "runs/20260601-225432_ppo_target_tracking_recovery/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_233106_ppo_target_tracking_recovery_large_final",
+      "label": "PPO Hover-8",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-233106_ppo_target_tracking_recovery_large/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260601-233106_ppo_target_tracking_recovery_large/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-233106_ppo_target_tracking_recovery_large",
+      "train_config_path": "runs/20260601-233106_ppo_target_tracking_recovery_large/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260601_235945_ppo_target_tracking_recovery_large_final",
+      "label": "PPO Hover-9",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260601-235945_ppo_target_tracking_recovery_large/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260601-235945_ppo_target_tracking_recovery_large/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260601-235945_ppo_target_tracking_recovery_large",
+      "train_config_path": "runs/20260601-235945_ppo_target_tracking_recovery_large/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_003220_ppo_target_tracking_recovery_mixed_large_final",
+      "label": "PPO Hover-10",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-003220_ppo_target_tracking_recovery_mixed_large/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-003220_ppo_target_tracking_recovery_mixed_large/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-003220_ppo_target_tracking_recovery_mixed_large",
+      "train_config_path": "runs/20260602-003220_ppo_target_tracking_recovery_mixed_large/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_011405_ppo_target_tracking_recovery_step_large_final",
+      "label": "PPO Hover-11",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-011405_ppo_target_tracking_recovery_step_large/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-011405_ppo_target_tracking_recovery_step_large/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-011405_ppo_target_tracking_recovery_step_large",
+      "train_config_path": "runs/20260602-011405_ppo_target_tracking_recovery_step_large/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_013239_ppo_target_tracking_recovery_step_large_final",
+      "label": "PPO Hover-12",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-013239_ppo_target_tracking_recovery_step_large/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-013239_ppo_target_tracking_recovery_step_large/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-013239_ppo_target_tracking_recovery_step_large",
+      "train_config_path": "runs/20260602-013239_ppo_target_tracking_recovery_step_large/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_021850_ppo_target_tracking_recovery_step_large_fast_resume_final",
+      "label": "PPO Hover-13",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-021850_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-021850_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-021850_ppo_target_tracking_recovery_step_large_fast_resume",
+      "train_config_path": "runs/20260602-021850_ppo_target_tracking_recovery_step_large_fast_resume/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_030344_ppo_target_tracking_recovery_step_large_fast_resume_final",
+      "label": "PPO Hover-14",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-030344_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-030344_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-030344_ppo_target_tracking_recovery_step_large_fast_resume",
+      "train_config_path": "runs/20260602-030344_ppo_target_tracking_recovery_step_large_fast_resume/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_032043_ppo_target_tracking_recovery_step_large_fast_resume_final",
+      "label": "PPO Hover-15",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-032043_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-032043_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-032043_ppo_target_tracking_recovery_step_large_fast_resume",
+      "train_config_path": "runs/20260602-032043_ppo_target_tracking_recovery_step_large_fast_resume/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_033446_ppo_target_tracking_recovery_step_large_fast_resume_final",
+      "label": "PPO Hover-16",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-033446_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-033446_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-033446_ppo_target_tracking_recovery_step_large_fast_resume",
+      "train_config_path": "runs/20260602-033446_ppo_target_tracking_recovery_step_large_fast_resume/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_034751_ppo_target_tracking_recovery_step_large_fast_resume_final",
+      "label": "PPO Hover-17",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-034751_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-034751_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-034751_ppo_target_tracking_recovery_step_large_fast_resume",
+      "train_config_path": "runs/20260602-034751_ppo_target_tracking_recovery_step_large_fast_resume/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_043538_ppo_target_tracking_recovery_step_large_fast_resume_final",
+      "label": "PPO Hover-18",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-043538_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-043538_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-043538_ppo_target_tracking_recovery_step_large_fast_resume",
+      "train_config_path": "runs/20260602-043538_ppo_target_tracking_recovery_step_large_fast_resume/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_133625_ppo_target_tracking_recovery_step_large_fast_resume_final",
+      "label": "PPO Hover-19",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-133625_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-133625_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-133625_ppo_target_tracking_recovery_step_large_fast_resume",
+      "train_config_path": "runs/20260602-133625_ppo_target_tracking_recovery_step_large_fast_resume/configs/train.yaml"
+    },
+    {
+      "id": "sb3_20260602_160214_ppo_target_tracking_recovery_step_large_fast_resume_final",
+      "label": "PPO Hover-20",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-160214_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-160214_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.15,
+        -0.15
+      ],
+      "action_high": [
+        19.5,
+        0.15,
+        0.15
+      ],
+      "observation_mode": "target_relative",
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-160214_ppo_target_tracking_recovery_step_large_fast_resume",
+      "train_config_path": "runs/20260602-160214_ppo_target_tracking_recovery_step_large_fast_resume/configs/train.yaml"
+    },
+    {
+      "id": "sb3_target_recovery_differentiated",
+      "label": "PPO Target Recovery Differentiated",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260606-143508_ppo_target_tracking_recovery_step_large_differentiated/models/final_model.zip",
+      "vecnormalize_path": "runs/20260606-143508_ppo_target_tracking_recovery_step_large_differentiated/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.15,
+        -0.15
+      ],
+      "action_high": [
+        19.5,
+        0.15,
+        0.15
+      ],
+      "observation_mode": "target_relative",
+      "observation_feedback": {
+        "enabled": true,
+        "true_weight_start": 0.0,
+        "true_weight_end": 0.0,
+        "warmup_steps": 0,
+        "decay_steps": 1,
+        "reset_to_truth": false,
+        "filter_alpha": 0.35
+      },
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260606-143508_ppo_target_tracking_recovery_step_large_differentiated",
+      "train_config_path": "runs/20260606-143508_ppo_target_tracking_recovery_step_large_differentiated/configs/train.yaml"
+    },
+    {
+      "id": "sb3_no_mixed_training_with_differentiated_observer",
+      "label": "No Mixed Training + Differentiated Observer",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260602-042830_ppo_target_tracking_recovery_step_large_fast_resume/checkpoints/final.zip",
+      "vecnormalize_path": "runs/20260602-042830_ppo_target_tracking_recovery_step_large_fast_resume/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.1,
+        -0.1
+      ],
+      "action_high": [
+        19.5,
+        0.1,
+        0.1
+      ],
+      "observation_mode": "target_relative",
+      "observation_feedback": {
+        "enabled": true,
+        "true_weight_start": 0.0,
+        "true_weight_end": 0.0,
+        "warmup_steps": 0,
+        "decay_steps": 1,
+        "reset_to_truth": false,
+        "filter_alpha": 0.08
+      },
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260602-042830_ppo_target_tracking_recovery_step_large_fast_resume",
+      "train_config_path": "runs/20260602-042830_ppo_target_tracking_recovery_step_large_fast_resume/configs/train.yaml"
+    },
+    {
+      "id": "sb3_mixed_training_with_differentiated_observer",
+      "label": "a=0.1",
+      "type": "sb3",
+      "algorithm": "PPO",
+      "checkpoint_path": "runs/20260606-155440_ppo_target_tracking_recovery_step_large_differentiated/models/final_model.zip",
+      "vecnormalize_path": "runs/20260606-155440_ppo_target_tracking_recovery_step_large_differentiated/models/vecnormalize.pkl",
+      "normalize_action": true,
+      "action_low": [
+        10.5,
+        -0.15,
+        -0.15
+      ],
+      "action_high": [
+        19.5,
+        0.15,
+        0.15
+      ],
+      "observation_mode": "target_relative",
+      "observation_feedback": {
+        "enabled": true,
+        "true_weight_start": 0.0,
+        "true_weight_end": 0.0,
+        "warmup_steps": 0,
+        "decay_steps": 1,
+        "reset_to_truth": false,
+        "filter_alpha": 0.1
+      },
+      "deterministic": true,
+      "device": "cpu",
+      "source_run_dir": "runs/20260606-155440_ppo_target_tracking_recovery_step_large_differentiated",
+      "train_config_path": "runs/20260606-155440_ppo_target_tracking_recovery_step_large_differentiated/configs/train.yaml"
+    }
+  ]
+}

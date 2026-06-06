@@ -1,0 +1,74 @@
+env:
+  name: vector_hover_3d_target_relative
+  task: spatial_hover
+  dt: 0.02
+  max_steps: 800
+
+vehicle:
+  mass: 1.5
+  gravity: 9.81
+  inertia: [0.05, 0.05, 0.08]
+  thrust_arm: [0.0, 0.0, -0.25]
+
+actuation:
+  thrust_min: 10.5
+  thrust_max: 19.5
+  control_limit: 0.10
+
+disturbance:
+  force_bias: [0.0, 0.0, 0.0]
+  force_std: [0.0, 0.0, 0.0]
+  torque_bias: [0.0, 0.0, 0.0]
+  torque_std: [0.0, 0.0, 0.0]
+
+observation:
+  mode: target_relative
+
+target_randomization:
+  position_limit: 0.60
+  z_min: -0.25
+  z_max: 0.45
+
+reset:
+  position_limit: 0.05
+  velocity_limit: 0.01
+  attitude_limit: 0.04
+  angular_rate_limit: 0.005
+
+termination:
+  position_limit: 4.0
+  velocity_limit: 8.0
+  attitude_limit: 1.2
+  angular_rate_limit: 6.0
+
+target:
+  position: [0.0, 0.0, 0.0]
+  velocity: [0.0, 0.0, 0.0]
+  attitude: [1.0, 0.0, 0.0, 0.0]
+  angular_velocity: [0.0, 0.0, 0.0]
+
+success:
+  position_tolerance: 0.10
+  velocity_tolerance: 0.18
+  attitude_tolerance: 0.06
+  angular_rate_tolerance: 0.16
+
+reward:
+  alive: 0.05
+  success_bonus: 4.0
+  failure_penalty: -30.0
+  position_weight: 1.0
+  velocity_weight: 1.0
+  attitude_weight: 4.0
+  angular_rate_weight: 1.5
+  control_weight: 0.0
+  action_smoothness_weight: 0.0
+  thrust_weight: 0.3
+  gimbal_weight: 0.8
+  thrust_smoothness_weight: 0.15
+  gimbal_smoothness_weight: 0.15
+  gimbal_saturation_weight: 1.2
+  position_progress_weight: 10.0
+  velocity_progress_weight: 5.0
+  attitude_progress_weight: 3.0
+  angular_rate_progress_weight: 2.0

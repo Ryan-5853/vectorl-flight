@@ -1,0 +1,105 @@
+env:
+  name: vector_hover_3d_target_recovery_step_large
+  task: spatial_hover
+  dt: 0.02
+  max_steps: 800
+
+vehicle:
+  mass: 1.5
+  gravity: 9.81
+  inertia: [0.05, 0.05, 0.08]
+  thrust_arm: [0.0, 0.0, -0.25]
+
+actuation:
+  thrust_min: 10.5
+  thrust_max: 19.5
+  control_limit: 0.15
+
+disturbance:
+  force_bias: [0.0, 0.0, 0.0]
+  force_std: [0.04, 0.04, 0.03]
+  torque_bias: [0.0, 0.0, 0.0]
+  torque_std: [0.0004, 0.0004, 0.0002]
+
+observation:
+  mode: target_relative
+
+target_randomization:
+  position_limit: 0.35
+  z_min: -0.18
+  z_max: 0.32
+  near_probability: 0.80
+  near_position_limit: 0.22
+  near_z_min: -0.10
+  near_z_max: 0.20
+  retarget_interval_min: 140
+  retarget_interval_max: 300
+  retarget_position_limit: 3.0
+  retarget_z_min: -0.45
+  retarget_z_max: 0.80
+  retarget_near_probability: 0.80
+  retarget_near_position_limit: 0.55
+  retarget_near_z_min: -0.25
+  retarget_near_z_max: 0.45
+
+reset:
+  position_limit: 0.08
+  velocity_limit: 0.08
+  attitude_limit: 0.06
+  angular_rate_limit: 0.03
+
+termination:
+  position_limit: 5.0
+  velocity_limit: 8.0
+  attitude_limit: 1.2
+  angular_rate_limit: 6.0
+
+target:
+  position: [0.0, 0.0, 0.0]
+  velocity: [0.0, 0.0, 0.0]
+  attitude: [1.0, 0.0, 0.0, 0.0]
+  angular_velocity: [0.0, 0.0, 0.0]
+
+success:
+  position_tolerance: 0.12
+  velocity_tolerance: 0.22
+  attitude_tolerance: 0.08
+  angular_rate_tolerance: 0.22
+
+reward:
+  # 每一步存活基础奖励；太大时会鼓励拖时间，太小时主要由误差和进步项驱动。
+  alive: 0.02
+  # 当位置、速度、姿态、角速度同时满足 success 阈值时追加的奖励。
+  success_bonus: 5.0
+  # 触发 termination 时追加的惩罚；这里很大，用来强烈压制飞出边界或姿态/速度失控。
+  failure_penalty: -200.0
+  # 位置误差惩罚权重，惩罚 ||position - target_position||。
+  position_weight: 1.5
+  # 速度误差惩罚权重，惩罚 ||velocity - target_velocity||；越大越要求到点后收住速度。
+  velocity_weight: 0.5
+  # 姿态误差惩罚权重，惩罚当前机体 +z 轴与目标机体 +z 轴的夹角；不惩罚绕推力轴的 yaw。
+  attitude_weight: 8.0
+  # 角速度误差惩罚权重，惩罚 ||angular_velocity - target_angular_velocity||。
+  angular_rate_weight: 3.2
+  # 原始控制量惩罚权重，惩罚 ||[alpha, beta]||；当前为 0，主要由下方 gimbal_weight 控制。
+  control_weight: 0.0
+  # 动作变化惩罚权重，惩罚 ||action - previous_action||；当前为 0，平滑性由分项权重控制。
+  action_smoothness_weight: 0.0
+  # 推力偏离悬停推力的惩罚权重，惩罚 |thrust - mass * gravity| / (mass * gravity)。
+  thrust_weight: 0.35
+  # 万向节偏转惩罚权重，惩罚 ||[alpha, beta]|| / control_limit；越大越偏好小角度推力矢量。
+  gimbal_weight: 0.35
+  # 推力变化惩罚权重，惩罚 |thrust - previous_thrust| / (mass * gravity)，用于抑制油门抖动。
+  thrust_smoothness_weight: 0.08
+  # 万向节变化惩罚权重，惩罚 ||[alpha, beta] - previous_[alpha, beta]|| / control_limit。
+  gimbal_smoothness_weight: 0.1
+  # 万向节接近限幅的高阶惩罚，惩罚 mean((abs([alpha, beta]) / control_limit) ** 4)。
+  gimbal_saturation_weight: 0.8
+  # 位置进步奖励权重，奖励 previous_position_error - position_error；朝目标靠近为正，远离为负。
+  position_progress_weight: 10.0
+  # 速度进步奖励权重，奖励 previous_velocity_error - velocity_error；速度误差变小为正。
+  velocity_progress_weight: 3.0
+  # 姿态进步奖励权重，奖励 previous_attitude_error - attitude_error；推力轴更接近目标为正。
+  attitude_progress_weight: 5.0
+  # 角速度进步奖励权重，奖励 previous_angular_rate_error - angular_rate_error；角速度误差变小为正。
+  angular_rate_progress_weight: 4.0

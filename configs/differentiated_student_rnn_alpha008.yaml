@@ -1,0 +1,29 @@
+experiment_name: differentiated_student_rnn_alpha008
+seed: 42
+
+dataset:
+  path: datasets/target_recovery_teacher_ppo.npz
+
+observer:
+  dt: 0.02
+  filter_alpha: 0.08
+  reset_to_truth: false
+
+model:
+  architecture: rnn
+  sequence_length: 32
+  stride: 4
+  hidden_size: 128
+  num_layers: 1
+  dropout: 0.0
+
+train:
+  output_dir: runs/differentiated_student_rnn_alpha008
+  epochs: 80
+  batch_size: 256
+  learning_rate: 5.0e-4
+  weight_decay: 1.0e-5
+  validation_fraction: 0.1
+  action_loss_weight: 1.0
+  observation_loss_weight: 1.0
+  device: cpu

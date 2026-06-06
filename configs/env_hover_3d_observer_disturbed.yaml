@@ -1,0 +1,83 @@
+env:
+  name: vector_hover_3d_observer_disturbed
+  task: spatial_hover
+  dt: 0.02
+  max_steps: 800
+
+vehicle:
+  mass: 1.5
+  gravity: 9.81
+  inertia: [0.05, 0.05, 0.08]
+  thrust_arm: [0.0, 0.0, -0.25]
+
+actuation:
+  thrust_min: 10.5
+  thrust_max: 19.5
+  control_limit: 0.15
+
+# Per-step physical disturbance.
+# force_* is in world frame, unit N. torque_* is in body frame, unit N*m.
+disturbance:
+  force_bias: [0.0, 0.0, 0.0]
+  force_std: [0.08, 0.08, 0.05]
+  torque_bias: [0.0, 0.0, 0.0]
+  torque_std: [0.0008, 0.0008, 0.0003]
+
+# Observation-side estimator error applied after task observation formatting.
+# These defaults keep old 13-D observation fields and action fields unchanged.
+observer:
+  position_bias: [0.015, -0.010, 0.008]
+  position_std: [0.020, 0.020, 0.015]
+  velocity_bias: [0.005, -0.004, 0.003]
+  velocity_std: [0.030, 0.030, 0.020]
+  attitude_bias: [0.0, 0.0015, -0.0015, 0.0010]
+  attitude_std: [0.0, 0.0030, 0.0030, 0.0020]
+  angular_velocity_bias: [0.001, -0.001, 0.0005]
+  angular_velocity_std: [0.004, 0.004, 0.003]
+
+observation:
+  mode: absolute
+
+reset:
+  position_limit: 0.12
+  velocity_limit: 0.04
+  attitude_limit: 0.06
+  angular_rate_limit: 0.02
+
+termination:
+  position_limit: 10.0
+  velocity_limit: 8.0
+  attitude_limit: 2.0
+  angular_rate_limit: 10.0
+
+target:
+  position: [0.0, 0.0, 0.0]
+  velocity: [0.0, 0.0, 0.0]
+  attitude: [1.0, 0.0, 0.0, 0.0]
+  angular_velocity: [0.0, 0.0, 0.0]
+
+success:
+  position_tolerance: 0.08
+  velocity_tolerance: 0.15
+  attitude_tolerance: 0.07
+  angular_rate_tolerance: 0.20
+
+reward:
+  alive: 0.05
+  success_bonus: 5.0
+  failure_penalty: -40.0
+  position_weight: 1.4
+  velocity_weight: 0.6
+  attitude_weight: 4.0
+  angular_rate_weight: 1.2
+  control_weight: 0.0
+  action_smoothness_weight: 0.0
+  thrust_weight: 0.25
+  gimbal_weight: 0.25
+  thrust_smoothness_weight: 0.06
+  gimbal_smoothness_weight: 0.06
+  gimbal_saturation_weight: 0.35
+  position_progress_weight: 7.0
+  velocity_progress_weight: 3.0
+  attitude_progress_weight: 3.0
+  angular_rate_progress_weight: 1.5

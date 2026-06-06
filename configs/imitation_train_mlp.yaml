@@ -1,0 +1,19 @@
+experiment_name: imitation_train_mlp
+seed: 42
+
+dataset:
+  path: datasets/target_recovery_teacher_ppo.npz
+
+model:
+  architecture: mlp
+  hidden_sizes: [256, 256, 128]
+  activation: relu
+
+train:
+  output_dir: runs/imitation_mlp_target_recovery
+  epochs: 80
+  batch_size: 2048
+  learning_rate: 1.0e-3
+  weight_decay: 1.0e-5
+  validation_fraction: 0.1
+  device: cpu

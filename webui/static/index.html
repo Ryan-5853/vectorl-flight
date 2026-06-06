@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3D Vector Flight Control</title>
+    <link rel="stylesheet" href="/styles.css?v=2" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app">
+      <section class="toolbar" aria-label="Simulation controls">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span>Vectorl Flight</span>
+        </div>
+        <label class="field">
+          <span>控制器</span>
+          <select id="controllerSelect"></select>
+        </label>
+        <button id="pauseButton" type="button">暂停</button>
+        <button id="resetButton" type="button">重置</button>
+        <button id="targetResetButton" type="button">目标复位</button>
+        <label class="field compact">
+          <span>追赶</span>
+          <input id="substepsInput" type="number" min="1" max="10" value="4" />
+        </label>
+        <label class="field compact">
+          <span>目标Z</span>
+          <input id="targetZInput" type="number" min="-3" max="3" step="0.1" value="0" />
+        </label>
+        <div class="readouts">
+          <span id="stepReadout">step 0</span>
+          <span id="rewardReadout">reward 0.000</span>
+          <span id="targetReadout">target 0.00, 0.00, 0.00</span>
+        </div>
+      </section>
+
+      <section class="viewport">
+        <canvas id="sceneCanvas"></canvas>
+        <div class="hud">
+          <div>
+            <span>Position</span>
+            <strong id="positionReadout">0.00, 0.00, 0.00</strong>
+          </div>
+          <div>
+            <span>Velocity</span>
+            <strong id="velocityReadout">0.00, 0.00, 0.00</strong>
+          </div>
+          <div>
+            <span>Action</span>
+            <strong id="actionReadout">0.00, 0.00, 0.00</strong>
+          </div>
+        </div>
+        <aside class="performance-panel" aria-label="Performance metrics">
+          <h2>Performance</h2>
+          <div><span>FPS</span><strong id="fpsReadout">0.0</strong></div>
+          <div><span>Frame</span><strong id="frameReadout">0.00 ms</strong></div>
+          <div><span>Render</span><strong id="renderReadout">0.00 ms</strong></div>
+          <div><span>State apply</span><strong id="stateApplyReadout">0.00 ms</strong></div>
+          <div><span>Total</span><strong id="totalLatencyReadout">0.00 ms</strong></div>
+          <div><span>HTTP total</span><strong id="httpReadout">0.00 ms</strong></div>
+          <div><span>Backend</span><strong id="backendReadout">0.00 ms</strong></div>
+          <div><span>Controller</span><strong id="controllerLatencyReadout">0.00 ms</strong></div>
+          <div><span>Physics</span><strong id="physicsLatencyReadout">0.00 ms</strong></div>
+          <div><span>Sim lag</span><strong id="simLagReadout">0.00 ms</strong></div>
+          <div><span>Substeps</span><strong id="substepsReadout">0</strong></div>
+        </aside>
+        <aside class="observation-panel" aria-label="Observation charts">
+          <div class="panel-title">
+            <h2>Observations</h2>
+            <span id="chartSourceReadout">measured</span>
+          </div>
+          <div class="chart-grid">
+            <div class="chart-card">
+              <div><span>Position</span><strong id="chartPositionReadout">0.00, 0.00, 0.00</strong></div>
+              <canvas id="positionChart" width="300" height="88"></canvas>
+            </div>
+            <div class="chart-card">
+              <div><span>Velocity</span><strong id="chartVelocityReadout">0.00, 0.00, 0.00</strong></div>
+              <canvas id="velocityChart" width="300" height="88"></canvas>
+            </div>
+            <div class="chart-card">
+              <div><span>Attitude</span><strong id="chartAttitudeReadout">1.00, 0.00, 0.00, 0.00</strong></div>
+              <canvas id="attitudeChart" width="300" height="88"></canvas>
+            </div>
+            <div class="chart-card">
+              <div><span>Angular rate</span><strong id="chartAngularRateReadout">0.00, 0.00, 0.00</strong></div>
+              <canvas id="angularRateChart" width="300" height="88"></canvas>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js?v=10"></script>
+  </body>
+</html>

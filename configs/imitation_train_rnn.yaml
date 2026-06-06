@@ -1,0 +1,22 @@
+experiment_name: imitation_train_rnn
+seed: 42
+
+dataset:
+  path: datasets/target_recovery_teacher_ppo.npz
+
+model:
+  architecture: rnn
+  sequence_length: 32
+  stride: 4
+  hidden_size: 128
+  num_layers: 1
+  dropout: 0.0
+
+train:
+  output_dir: runs/imitation_rnn_target_recovery
+  epochs: 80
+  batch_size: 256
+  learning_rate: 5.0e-4
+  weight_decay: 1.0e-5
+  validation_fraction: 0.1
+  device: cpu

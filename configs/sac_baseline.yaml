@@ -1,0 +1,25 @@
+experiment_name: sac_baseline_3d
+seed: 42
+env:
+  config: configs/env_hover_3d.yaml
+  n_envs: 1
+  vector_env: dummy
+  normalize_observation: true
+  normalize_action: true
+algorithm:
+  name: SAC
+  learning_rate: 3.0e-4
+  buffer_size: 1000000
+  batch_size: 256
+  gamma: 0.99
+  tau: 0.005
+  train_freq: 1
+  learning_starts: 10000
+train:
+  total_timesteps: 500000
+  eval_freq: 10000
+  save_freq: 50000
+  eval_episodes: 5
+  timelapse_seeds: [0, 1, 2]
+  device: auto
+  progress_bar: false

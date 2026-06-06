@@ -1,0 +1,68 @@
+env:
+  name: vector_hover_3d_disturbed_1
+  task: spatial_hover
+  dt: 0.02
+  max_steps: 800
+
+vehicle:
+  mass: 1.5
+  gravity: 9.81
+  inertia: [0.05, 0.05, 0.08]
+  thrust_arm: [0.0, 0.0, -0.25]
+
+actuation:
+  thrust_min: 11.0
+  thrust_max: 19.0
+  control_limit: 0.08
+
+# Small per-step stochastic disturbance for hover robustness training.
+# force_* is in world frame, unit N. torque_* is in body frame, unit N*m.
+disturbance:
+  force_bias: [0.0, 0.0, 0.0]
+  force_std: [0.0, 0.0, 0.0]
+  torque_bias: [0.0, 0.0, 0.0]
+  torque_std: [0.0, 0.0, 0.0]
+
+reset:
+  position_limit: 0.10
+  velocity_limit: 0.02
+  attitude_limit: 0.04
+  angular_rate_limit: 0.005
+
+termination:
+  position_limit: 4.0
+  velocity_limit: 8.0
+  attitude_limit: 1.2
+  angular_rate_limit: 6.0
+
+target:
+  position: [0.0, 0.0, 0.0]
+  velocity: [0.0, 0.0, 0.0]
+  attitude: [1.0, 0.0, 0.0, 0.0]
+  angular_velocity: [0.0, 0.0, 0.0]
+
+success:
+  position_tolerance: 0.06
+  velocity_tolerance: 0.12
+  attitude_tolerance: 0.06
+  angular_rate_tolerance: 0.18
+
+reward:
+  alive: 0.05
+  success_bonus: 4.0
+  failure_penalty: -30.0
+  position_weight: 1.0
+  velocity_weight: 0.5
+  attitude_weight: 2.0
+  angular_rate_weight: 0.8
+  control_weight: 0.0
+  action_smoothness_weight: 0.0
+  thrust_weight: 0.3
+  gimbal_weight: 0.3
+  thrust_smoothness_weight: 0.10
+  gimbal_smoothness_weight: 0.05
+  gimbal_saturation_weight: 0.2
+  position_progress_weight: 8.0
+  velocity_progress_weight: 4.0
+  attitude_progress_weight: 2.0
+  angular_rate_progress_weight: 1.0

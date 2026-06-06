@@ -1,0 +1,22 @@
+experiment_name: ppo_smoke
+seed: 7
+env:
+  config: configs/env_hover_3d.yaml
+  n_envs: 1
+  vector_env: dummy
+  normalize_observation: false
+  normalize_action: true
+algorithm:
+  name: PPO
+  learning_rate: 3.0e-4
+  n_steps: 32
+  batch_size: 32
+  n_epochs: 1
+train:
+  total_timesteps: 64
+  eval_freq: 32
+  save_freq: 32
+  eval_episodes: 1
+  timelapse_seeds: [0]
+  device: cpu
+  progress_bar: false

@@ -1,0 +1,95 @@
+env:
+  name: vector_hover_3d_target_recovery_step_large_differentiated
+  task: spatial_hover
+  dt: 0.02
+  max_steps: 800
+
+vehicle:
+  mass: 1.5
+  gravity: 9.81
+  inertia: [0.05, 0.05, 0.08]
+  thrust_arm: [0.0, 0.0, -0.25]
+
+actuation:
+  thrust_min: 10.5
+  thrust_max: 19.5
+  control_limit: 0.15
+
+disturbance:
+  force_bias: [0.0, 0.0, 0.0]
+  force_std: [0.04, 0.04, 0.03]
+  torque_bias: [0.0, 0.0, 0.0]
+  torque_std: [0.0004, 0.0004, 0.0002]
+
+observation:
+  mode: target_relative
+  differentiated_feedback:
+    enabled: true
+    true_weight_start: 1.0
+    true_weight_end: 0.0
+    warmup_steps: 200000
+    decay_steps: 5000000
+    reset_to_truth: true
+    filter_alpha: 0.1
+
+target_randomization:
+  position_limit: 0.35
+  z_min: -0.18
+  z_max: 0.32
+  near_probability: 0.80
+  near_position_limit: 0.22
+  near_z_min: -0.10
+  near_z_max: 0.20
+  retarget_interval_min: 140
+  retarget_interval_max: 300
+  retarget_position_limit: 3.0
+  retarget_z_min: -0.45
+  retarget_z_max: 0.80
+  retarget_near_probability: 0.80
+  retarget_near_position_limit: 0.55
+  retarget_near_z_min: -0.25
+  retarget_near_z_max: 0.45
+
+reset:
+  position_limit: 0.08
+  velocity_limit: 0.08
+  attitude_limit: 0.06
+  angular_rate_limit: 0.03
+
+termination:
+  position_limit: 5.0
+  velocity_limit: 8.0
+  attitude_limit: 1.2
+  angular_rate_limit: 6.0
+
+target:
+  position: [0.0, 0.0, 0.0]
+  velocity: [0.0, 0.0, 0.0]
+  attitude: [1.0, 0.0, 0.0, 0.0]
+  angular_velocity: [0.0, 0.0, 0.0]
+
+success:
+  position_tolerance: 0.12
+  velocity_tolerance: 0.22
+  attitude_tolerance: 0.08
+  angular_rate_tolerance: 0.22
+
+reward:
+  alive: 0.02
+  success_bonus: 5.0
+  failure_penalty: -200.0
+  position_weight: 1.5
+  velocity_weight: 0.5
+  attitude_weight: 8.0
+  angular_rate_weight: 3.2
+  control_weight: 0.0
+  action_smoothness_weight: 0.0
+  thrust_weight: 0.35
+  gimbal_weight: 0.35
+  thrust_smoothness_weight: 0.08
+  gimbal_smoothness_weight: 0.1
+  gimbal_saturation_weight: 0.8
+  position_progress_weight: 10.0
+  velocity_progress_weight: 3.0
+  attitude_progress_weight: 5.0
+  angular_rate_progress_weight: 4.0

@@ -1,0 +1,13 @@
+gymnasium>=0.29,<1.1
+stable-baselines3>=2.3,<3.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+numpy>=1.26,<3.0
+scipy>=1.11,<2.0
+matplotlib>=3.8,<4.0
+pillow>=10.0,<13.0
+tensorboard>=2.16,<3.0
+PyYAML>=6.0,<7.0
+tqdm>=4.66,<5.0
+imageio>=2.34,<3.0
+opencv-python>=4.9,<5.0
