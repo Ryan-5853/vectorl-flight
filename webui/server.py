@@ -15,6 +15,10 @@ from typing import Any
 import numpy as np
 
 from controllers import ControllerRouter, HoverPIDController, HoverPIDGains
+from controllers.imitation_policy import (
+    make_differentiated_student_controller_factory,
+    make_imitation_controller_factory,
+)
 from controllers.sb3_policy import make_sb3_controller_factory
 from sim import build_simulation_env
 from sim.dynamics import quaternion_to_rotation_matrix, thrust_direction_body
@@ -302,17 +306,24 @@ class WebSimulation:
             return
         registry = json.loads(CONTROLLER_REGISTRY_PATH.read_text(encoding="utf-8"))
         for spec in registry.get("controllers", []):
-            if spec.get("type") != "sb3":
+            controller_type = str(spec.get("type", ""))
+            if controller_type not in {"sb3", "imitation", "differentiated_student"}:
                 continue
             controller_id = str(spec["id"])
             if controller_id in self.controllers:
                 raise ValueError(f"Duplicate controller id in registry: {controller_id}")
-            self.controllers[controller_id] = make_sb3_controller_factory(spec)
+            if controller_type == "sb3":
+                self.controllers[controller_id] = make_sb3_controller_factory(spec)
+            elif controller_type == "imitation":
+                self.controllers[controller_id] = make_imitation_controller_factory(spec)
+            else:
+                self.controllers[controller_id] = make_differentiated_student_controller_factory(spec)
             self.controller_labels[controller_id] = str(spec.get("label", controller_id))
             observation_feedback = spec.get("observation_feedback") or {}
             self.controller_observation_sources[controller_id] = (
                 "controller_differentiated"
-                if bool(observation_feedback.get("enabled", False))
+                if controller_type == "differentiated_student"
+                or bool(observation_feedback.get("enabled", False))
                 else "controller"
             )
 
@@ -329,10 +340,12 @@ class WebSimulation:
     def _chart_observation(self, measured_obs: np.ndarray) -> tuple[np.ndarray, str]:
         controller_obs = getattr(self.router.controller, "last_policy_observation_raw", None)
         feedback_spec = getattr(self.router.controller, "observation_feedback_spec", None)
+        observer_spec = getattr(self.router.controller, "observer_spec", None)
         if controller_obs is not None:
             source = (
                 "controller_differentiated"
                 if bool(getattr(feedback_spec, "enabled", False))
+                or bool(getattr(observer_spec, "enabled", False))
                 else "controller"
             )
             return np.asarray(controller_obs, dtype=np.float64).copy(), source

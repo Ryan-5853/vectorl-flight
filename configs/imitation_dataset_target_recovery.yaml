@@ -1,5 +1,5 @@
 experiment_name: imitation_dataset_target_recovery
-seed: 42
+seed: 43
 
 env:
   config: configs/env_hover_3d_target_recovery_step_large.yaml
@@ -14,5 +14,7 @@ teacher:
 
 dataset:
   output: datasets/target_recovery_teacher_ppo.npz
+  backend: gpu_vecenv
+  n_envs: 256
   episodes: 512
   max_steps: 800

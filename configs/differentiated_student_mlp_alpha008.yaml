@@ -17,10 +17,12 @@ model:
 train:
   output_dir: runs/differentiated_student_mlp_alpha008
   epochs: 80
-  batch_size: 2048
+  batch_size: 16384
   learning_rate: 1.0e-3
   weight_decay: 1.0e-5
   validation_fraction: 0.1
   action_loss_weight: 1.0
   observation_loss_weight: 1.0
-  device: cpu
+  num_workers: 2
+  pin_memory: true
+  device: cuda:0

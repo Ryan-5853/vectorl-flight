@@ -606,6 +606,54 @@
       "device": "cpu",
       "source_run_dir": "runs/20260606-155440_ppo_target_tracking_recovery_step_large_differentiated",
       "train_config_path": "runs/20260606-155440_ppo_target_tracking_recovery_step_large_differentiated/configs/train.yaml"
+    },
+    {
+      "id": "imitation_mlp_target_recovery_best_model",
+      "label": "Imitation MLP Best",
+      "type": "imitation",
+      "checkpoint_path": "/home/ryan/vectorl-flight/runs/imitation_mlp_target_recovery/best_model.pt",
+      "observation_mode": "target_relative",
+      "device": "cpu"
+    },
+    {
+      "id": "imitation_rnn_target_recovery_best_model",
+      "label": "Imitation RNN Best",
+      "type": "imitation",
+      "checkpoint_path": "/home/ryan/vectorl-flight/runs/imitation_rnn_target_recovery/best_model.pt",
+      "observation_mode": "target_relative",
+      "device": "cpu"
+    },
+    {
+      "id": "diff_student_rnn_mac16k_alpha0p35_best_reward",
+      "label": "Diff RNN 16k a=0.35 Best",
+      "type": "differentiated_student",
+      "checkpoint_path": "runs/differentiated_student_compute_matched_sweep/runs/rnn_mac16k_alpha0p35/best_model.pt",
+      "observation_mode": "target_relative",
+      "device": "cpu"
+    },
+    {
+      "id": "diff_student_rnn_mac4k_alpha0p35_low_compute",
+      "label": "Diff RNN 4k a=0.35 Low",
+      "type": "differentiated_student",
+      "checkpoint_path": "runs/differentiated_student_compute_matched_sweep/runs/rnn_mac4k_alpha0p35/best_model.pt",
+      "observation_mode": "target_relative",
+      "device": "cpu"
+    },
+    {
+      "id": "diff_student_rnn_mac4k_alpha1_smooth",
+      "label": "Diff RNN 4k a=1 Smooth",
+      "type": "differentiated_student",
+      "checkpoint_path": "runs/differentiated_student_compute_matched_sweep/runs/rnn_mac4k_alpha1/best_model.pt",
+      "observation_mode": "target_relative",
+      "device": "cpu"
+    },
+    {
+      "id": "diff_student_mlp_mac16k_alpha0p35_best_mlp",
+      "label": "Diff MLP 16k a=0.35",
+      "type": "differentiated_student",
+      "checkpoint_path": "runs/differentiated_student_compute_matched_sweep/runs/mlp_mac16k_alpha0p35/best_model.pt",
+      "observation_mode": "target_relative",
+      "device": "cpu"
     }
   ]
 }

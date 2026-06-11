@@ -3,7 +3,7 @@
 from .base import CallableController, Controller, ControllerContext
 from .pid import HoverPIDController, HoverPIDGains
 from .router import ControllerRouter, ControllerStep
-from .imitation_policy import ImitationCheckpointController
+from .imitation_policy import DifferentiatedStudentCheckpointController, ImitationCheckpointController
 from .sb3_policy import SB3CheckpointController
 
 __all__ = [
@@ -14,6 +14,7 @@ __all__ = [
     "ControllerStep",
     "HoverPIDController",
     "HoverPIDGains",
+    "DifferentiatedStudentCheckpointController",
     "ImitationCheckpointController",
     "SB3CheckpointController",
 ]

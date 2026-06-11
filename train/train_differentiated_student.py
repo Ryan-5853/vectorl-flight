@@ -219,17 +219,21 @@ def main() -> None:
         train_dataset,
         batch_size=int(train_cfg.get("batch_size", 1024)),
         shuffle=True,
+        num_workers=int(train_cfg.get("num_workers", 0)),
+        pin_memory=bool(train_cfg.get("pin_memory", False)),
     )
     validation_loader = DataLoader(
         validation_dataset,
         batch_size=int(train_cfg.get("batch_size", 1024)),
         shuffle=False,
+        num_workers=int(train_cfg.get("num_workers", 0)),
+        pin_memory=bool(train_cfg.get("pin_memory", False)),
     )
 
     observation_dim = int(true_observations.shape[1])
     action_dim = int(teacher_actions.shape[1])
     model = build_model(model_cfg, observation_dim, action_dim)
-    device = torch.device(str(train_cfg.get("device", "cpu")))
+    device = resolve_device(str(train_cfg.get("device", "cpu")))
     model.to(device)
     optimizer = torch.optim.AdamW(
         model.parameters(),
@@ -250,6 +254,7 @@ def main() -> None:
             device=device,
             action_loss_weight=action_loss_weight,
             observation_loss_weight=observation_loss_weight,
+            non_blocking=bool(train_cfg.get("pin_memory", False)),
         )
         validation_metrics = run_epoch(
             model,
@@ -258,6 +263,7 @@ def main() -> None:
             device=device,
             action_loss_weight=action_loss_weight,
             observation_loss_weight=observation_loss_weight,
+            non_blocking=bool(train_cfg.get("pin_memory", False)),
         )
         final_metrics = validation_metrics
         print(
@@ -377,6 +383,7 @@ def run_epoch(
     device: torch.device,
     action_loss_weight: float,
     observation_loss_weight: float,
+    non_blocking: bool,
 ) -> dict[str, float]:
     training = optimizer is not None
     model.train(training)
@@ -384,9 +391,9 @@ def run_epoch(
     totals = {"total": 0.0, "action": 0.0, "observation": 0.0}
     total_items = 0
     for student_observations, teacher_actions, true_observations in loader:
-        student_observations = student_observations.to(device)
-        teacher_actions = teacher_actions.to(device)
-        true_observations = true_observations.to(device)
+        student_observations = student_observations.to(device, non_blocking=non_blocking)
+        teacher_actions = teacher_actions.to(device, non_blocking=non_blocking)
+        true_observations = true_observations.to(device, non_blocking=non_blocking)
         if training:
             optimizer.zero_grad(set_to_none=True)
         predicted_actions, predicted_observations = model(student_observations)
@@ -471,6 +478,15 @@ def set_global_seed(seed: int) -> None:
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
+
+
+def resolve_device(name: str) -> torch.device:
+    device = torch.device(name)
+    if device.type == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError(
+            f"Configured train.device={name!r}, but torch.cuda.is_available() is false."
+        )
+    return device
 
 
 def parse_args() -> argparse.Namespace:

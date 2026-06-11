@@ -1,0 +1,70 @@
+alpha: 1.0
+architectures: [mlp, rnn]
+dataset: datasets/target_recovery_teacher_ppo.npz
+output_dir: runs/differentiated_student_model_size_sweep
+force: false
+
+observer:
+  dt: 0.02
+  reset_to_truth: false
+
+model_sizes:
+  mlp:
+    small:
+      hidden_sizes: [128, 128]
+      activation: relu
+    base:
+      hidden_sizes: [256, 256, 128]
+      activation: relu
+    large:
+      hidden_sizes: [512, 512, 256]
+      activation: relu
+  rnn:
+    small:
+      sequence_length: 32
+      stride: 4
+      hidden_size: 64
+      num_layers: 1
+      dropout: 0.0
+    base:
+      sequence_length: 32
+      stride: 4
+      hidden_size: 128
+      num_layers: 1
+      dropout: 0.0
+    large:
+      sequence_length: 32
+      stride: 4
+      hidden_size: 256
+      num_layers: 1
+      dropout: 0.0
+
+train:
+  mlp:
+    epochs: 80
+    batch_size: 16384
+    learning_rate: 1.0e-3
+    weight_decay: 1.0e-5
+    validation_fraction: 0.1
+    action_loss_weight: 1.0
+    observation_loss_weight: 1.0
+    num_workers: 2
+    pin_memory: true
+    device: cuda:0
+  rnn:
+    epochs: 80
+    batch_size: 2048
+    learning_rate: 5.0e-4
+    weight_decay: 1.0e-5
+    validation_fraction: 0.1
+    action_loss_weight: 1.0
+    observation_loss_weight: 1.0
+    num_workers: 2
+    pin_memory: true
+    device: cuda:0
+
+evaluation:
+  env_config: configs/env_hover_3d_target_recovery_step_large.yaml
+  episodes: 32
+  seed_start: 10000
+  max_steps: null

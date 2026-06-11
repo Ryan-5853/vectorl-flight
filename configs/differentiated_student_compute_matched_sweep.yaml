@@ -1,0 +1,104 @@
+alphas: [0.08, 0.12, 0.20, 0.35, 1.0]
+architectures: [mlp, rnn]
+dataset: datasets/target_recovery_teacher_ppo.npz
+output_dir: runs/differentiated_student_compute_matched_sweep
+force: false
+
+# These dimensions are used only to validate the per-step MAC budget matching.
+observation_dim: 13
+action_dim: 3
+
+observer:
+  dt: 0.02
+  reset_to_truth: false
+
+# Each budget is exactly matched by online per-control-step MACs:
+#   MLP: D*h1 + h1*h2 + h2*(A+D)
+#   GRU: 3*H*D + 3*H*H + H*(A+D), for one GRU layer
+# with D=13 and A=3.
+compute_budgets:
+  mac4k:
+    expected_macs: 4832
+    mlp:
+      hidden_sizes: [56, 57]
+      activation: relu
+    rnn:
+      sequence_length: 32
+      stride: 4
+      hidden_size: 32
+      num_layers: 1
+      dropout: 0.0
+  mac16k:
+    expected_macs: 15808
+    mlp:
+      hidden_sizes: [127, 99]
+      activation: relu
+    rnn:
+      sequence_length: 32
+      stride: 4
+      hidden_size: 64
+      num_layers: 1
+      dropout: 0.0
+  mac56k:
+    expected_macs: 56192
+    mlp:
+      hidden_sizes: [224, 222]
+      activation: relu
+    rnn:
+      sequence_length: 32
+      stride: 4
+      hidden_size: 128
+      num_layers: 1
+      dropout: 0.0
+  mac121k:
+    expected_macs: 121152
+    mlp:
+      hidden_sizes: [354, 315]
+      activation: relu
+    rnn:
+      sequence_length: 32
+      stride: 4
+      hidden_size: 192
+      num_layers: 1
+      dropout: 0.0
+  mac211k:
+    expected_macs: 210688
+    mlp:
+      hidden_sizes: [522, 379]
+      activation: relu
+    rnn:
+      sequence_length: 32
+      stride: 4
+      hidden_size: 256
+      num_layers: 1
+      dropout: 0.0
+
+train:
+  mlp:
+    epochs: 80
+    batch_size: 16384
+    learning_rate: 1.0e-3
+    weight_decay: 1.0e-5
+    validation_fraction: 0.1
+    action_loss_weight: 1.0
+    observation_loss_weight: 1.0
+    num_workers: 2
+    pin_memory: true
+    device: cuda:0
+  rnn:
+    epochs: 80
+    batch_size: 2048
+    learning_rate: 5.0e-4
+    weight_decay: 1.0e-5
+    validation_fraction: 0.1
+    action_loss_weight: 1.0
+    observation_loss_weight: 1.0
+    num_workers: 2
+    pin_memory: true
+    device: cuda:0
+
+evaluation:
+  env_config: configs/env_hover_3d_target_recovery_step_large.yaml
+  episodes: 32
+  seed_start: 10000
+  max_steps: null
